@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+
+<!-- TELA DE DETALHES DA INTERNAÇÃO -->
+<BorderPane fx:id="rootPane"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.DetalhesInternacaoController"
+            prefWidth="600" prefHeight="800">
+
+    <!-- CABEÇALHO -->
+    <top>
+        <VBox alignment="CENTER" spacing="10">
+
+            <!-- LOGO DA CLÍNICA -->
+            <ImageView fx:id="logoClinica"
+                       fitHeight="100" fitWidth="100"
+                       preserveRatio="true"/>
+
+            <!-- TÍTULO DO RELATÓRIO -->
+            <Label text="AUEMIAU PETSHOP - Relatório de Internação"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+            <!-- LINHA DIVISÓRIA -->
+            <Separator/>
+        </VBox>
+    </top>
+
+    <!-- ÁREA PRINCIPAL -->
+    <center>
+        <!-- SCROLL PARA OS DETALHES -->
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+
+            <!-- CONTAINER DOS DETALHES -->
+            <VBox fx:id="containerDetalhes"
+                  spacing="12"
+                  alignment="TOP_LEFT"
+                  style="-fx-padding: 10;">
+                <Label text="Carregando detalhes..." style="-fx-text-fill: gray;"/>
+            </VBox>
+
+        </ScrollPane>
+    </center>
+
+    <!-- RODAPÉ -->
+    <bottom>
+        <VBox spacing="10">
+
+            <!-- LINHA DIVISÓRIA -->
+            <Separator/>
+
+            <!-- BOTÕES DO RODAPÉ -->
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button text="🖨️ Imprimir" fx:id="btnImprimir"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                <Button text="Fechar" fx:id="btnFechar"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5;"/>
+            </HBox>
+
+            <!-- CAMPO DE ASSINATURA -->
+            <HBox alignment="CENTER">
+                <Label text="Assinatura do Responsável: _______________________________"
+                       style="-fx-text-fill: #555; -fx-font-style: italic;"/>
+            </HBox>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>

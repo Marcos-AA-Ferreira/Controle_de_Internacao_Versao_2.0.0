@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importações usadas no layout -->
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Tela de listagem geral dos pets cadastrados -->
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.ListarPetsController"
+            prefWidth="800" prefHeight="500">
+
+    <!-- Estrutura vertical principal -->
+    <VBox spacing="10" alignment="CENTER"
+          AnchorPane.topAnchor="10"
+          AnchorPane.leftAnchor="10"
+          AnchorPane.rightAnchor="10"
+          AnchorPane.bottomAnchor="10">
+
+        <!-- Título da tela -->
+        <Label text="Lista de Pets" styleClass="titulo"/>
+
+        <!-- Campo de pesquisa -->
+        <HBox spacing="10" alignment="CENTER">
+            <Label text="🔍 Pesquisar:"/>
+            <TextField fx:id="txtPesquisa"
+                       promptText="Digite nome, espécie ou raça..."
+                       prefWidth="300"/>
+        </HBox>
+
+        <!-- Espaçamento interno -->
+        <padding>
+            <Insets top="10" right="30" bottom="10" left="30"/>
+        </padding>
+
+        <!-- Tabela com dados dos pets -->
+        <TableView fx:id="tabelaPets" styleClass="tabela" prefHeight="400" VBox.vgrow="ALWAYS">
+            <columns>
+
+                <!-- Colunas da tabela -->
+                <TableColumn text="ID" fx:id="colId" minWidth="30" maxWidth="30"/>
+                <TableColumn text="Nome" fx:id="colNome" prefWidth="200"/>
+                <TableColumn text="Espécie" fx:id="colEspecie" prefWidth="150"/>
+                <TableColumn text="Raça" fx:id="colRaca" prefWidth="150"/>
+                <TableColumn text="Data de Nascimento" fx:id="colDataNascimento" prefWidth="150"/>
+                <TableColumn text="Idade" fx:id="colIdade" minWidth="50" maxWidth="50"/>
+                <TableColumn text="Peso" fx:id="colPeso" minWidth="50" maxWidth="50"/>
+                <TableColumn text="Tutor" fx:id="colTutor" prefWidth="120"/>
+                <TableColumn fx:id="colAcoes" minWidth="50" maxWidth="50"/>
+
+            </columns>
+        </TableView>
+    </VBox>
+</AnchorPane>

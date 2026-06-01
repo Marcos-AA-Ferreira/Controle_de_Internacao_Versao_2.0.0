@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<!-- ===== Tela de Cadastro de Internação ===== -->
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.CadastrarInternacaoController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- Estrutura principal -->
+    <VBox spacing="10"
+          AnchorPane.topAnchor="10"
+          AnchorPane.leftAnchor="10"
+          AnchorPane.rightAnchor="10"
+          AnchorPane.bottomAnchor="10"
+          VBox.vgrow="ALWAYS">
+
+        <!-- Título -->
+        <Label text="Cadastrar Internação" styleClass="titulo"/>
+
+        <!-- ===== GRID RESPONSIVO PARA OS CAMPOS ===== -->
+        <GridPane hgap="12" vgap="10">
+
+            <!-- 4 colunas: rótulo + campo, rótulo + campo -->
+            <columnConstraints>
+                <ColumnConstraints minWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- Pet -->
+            <Label text="Pet:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="comboPet" editable="true"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1"
+                      maxWidth="Infinity"/>
+
+            <!-- Terapêutica -->
+            <Label text="Terapêutica:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="comboTerapeutica" editable="true"
+                      GridPane.rowIndex="0" GridPane.columnIndex="3"
+                      maxWidth="Infinity"/>
+
+            <!-- Baia -->
+            <Label text="Baia (nº):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtBaia"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       maxWidth="Infinity"/>
+
+            <!-- Peso -->
+            <Label text="Peso (kg):" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtPeso"
+                       GridPane.rowIndex="1" GridPane.columnIndex="3"
+                       maxWidth="Infinity"/>
+
+            <!-- Motivo -->
+            <Label text="Motivo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtMotivo"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"
+                       GridPane.columnSpan="3"
+                       maxWidth="Infinity"/>
+
+            <!-- Data de entrada -->
+            <Label text="Data de Entrada:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dataEntrada"
+                        GridPane.rowIndex="3" GridPane.columnIndex="1"
+                        maxWidth="Infinity"/>
+
+            <!-- Observações da internação -->
+            <Label text="Observação:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextArea fx:id="txtObservacao"
+                      prefRowCount="3"
+                      GridPane.rowIndex="4" GridPane.columnIndex="1"
+                      GridPane.columnSpan="3"
+                      prefHeight="150"
+                      maxWidth="Infinity"/>
+        </GridPane>
+
+        <!-- ===== Medicamentos calculados ===== -->
+        <Label text="Medicações (calculadas):" styleClass="titulo"/>
+
+        <!-- Scroll onde os medicamentos são exibidos -->
+        <ScrollPane fitToWidth="true" prefHeight="200"
+                    VBox.vgrow="ALWAYS"
+                    styleClass="meds-scroll">
+            <VBox fx:id="medsDisplay" spacing="6"/>
+        </ScrollPane>
+
+        <!-- Rodapé: status + botão de salvar -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Label fx:id="lblStatus" textFill="green"/>
+            <Button fx:id="btnSalvar"
+                    text="💾 Salvar Internação"
+                    onAction="#salvarInternacao"
+                    styleClass="botao-salvar"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

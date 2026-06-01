@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Tela para listagem de tutores -->
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.ListarTutoresController"
+            prefWidth="800" prefHeight="500">
+
+    <!-- Estrutura principal com margens internas -->
+    <VBox spacing="10" alignment="CENTER"
+          AnchorPane.topAnchor="10"
+          AnchorPane.leftAnchor="10"
+          AnchorPane.rightAnchor="10"
+          AnchorPane.bottomAnchor="10">
+
+        <!-- Título da tela -->
+        <Label text="Lista de Tutores" styleClass="titulo"/>
+
+        <!-- Barra de pesquisa -->
+        <HBox spacing="10" alignment="CENTER">
+            <Label text="🔍 Pesquisar:"/>
+            <TextField fx:id="txtPesquisa"
+                       promptText="Digite nome, espécie ou raça..."
+                       prefWidth="300"/>
+        </HBox>
+
+        <!-- Ajuste de margens -->
+        <padding>
+            <Insets top="10" right="30" bottom="10" left="30"/>
+        </padding>
+
+        <!-- Tabela com dados dos tutores -->
+        <TableView fx:id="tabelaTutores" styleClass="tabela" prefHeight="400" prefWidth="780">
+            <columns>
+
+                <!-- Colunas da tabela -->
+                <TableColumn text="ID" fx:id="colId" minWidth="30" maxWidth="30"/>
+                <TableColumn text="Nome" fx:id="colNome" prefWidth="250"/>
+                <TableColumn text="Telefone" fx:id="colTelefone" prefWidth="150"/>
+                <TableColumn text="Email" fx:id="colEmail" prefWidth="300"/>
+                <TableColumn fx:id="colAcoes" minWidth="50" maxWidth="50"/>
+
+            </columns>
+        </TableView>
+
+    </VBox>
+</AnchorPane>

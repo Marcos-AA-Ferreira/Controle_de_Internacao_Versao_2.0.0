@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.AjudaController"
+            fitToWidth="true"
+            style="-fx-background: transparent; -fx-background-color: transparent;">
+
+    <VBox spacing="18" alignment="TOP_LEFT">
+
+        <!-- Margens internas da área da imagem -->
+        <padding>
+            <Insets top="20" right="50" bottom="10" left="50"/>
+        </padding>
+
+        <Label text="Ajuda do Sistema" styleClass="titulo"/>
+
+        <Label text="Aqui você encontra instruções sobre todas as funcionalidades."
+               wrapText="true" styleClass="textAjudar"/>
+
+        <Separator/>
+
+        <!-- PET -->
+        <TitledPane text="📋 Cadastrar Pet" expanded="false">
+            <VBox spacing="6">
+                <Label text="Permite registrar novos pets." wrapText="true" styleClass="textoLabel"/>
+                <Label text="• Informe nome, espécie, raça, peso e data de nascimento." styleClass="textoLabel"/>
+                <Label text="• O pet deve estar vinculado a um tutor." styleClass="textoLabel"/>
+                <Label text="• clique duas vezes sobre um pet cadastrando para edita-lo." styleClass="textoLabel"/>
+            </VBox>
+        </TitledPane>
+
+        <!-- TUTOR -->
+        <TitledPane text="👤 Cadastrar Tutor" expanded="false">
+            <VBox spacing="6">
+                <Label text="Possue a função de lista pets por tutores." wrapText="true" styleClass="textoLabel"/>
+                <Label text="• clique duas vezes sobre um pet cadastrando para edita-lo." styleClass="textoLabel"/>
+                <Label text="• clique duas vezes sobre um tutor cadastrando para edita-lo." styleClass="textoLabel"/>
+            </VBox>
+        </TitledPane>
+
+        <!-- INTERNAÇÃO -->
+        <TitledPane text="🏥 Internações" expanded="false">
+            <VBox spacing="6">
+                <Label text="Gerenciamento de internações ativas e finalizadas." wrapText="true" styleClass="textoLabel"/>
+                <Label text="• Permite cadastrar, editar e finalizar internações." styleClass="textoLabel"/>
+                <Label text="• clique duas vezes sobre uma internação para edita-la." styleClass="textoLabel"/>
+            </VBox>
+        </TitledPane>
+
+        <!-- TERAPÊUTICA -->
+        <TitledPane text="💊 Terapêuticas" expanded="false">
+            <VBox spacing="6">
+                <Label text="Gestão das terapêuticas aplicadas a cada internação." wrapText="true" styleClass="textoLabel"/>
+                <Label text="• Cadastrar Terapêutica: cria novos tratamentos." styleClass="textoLabel"/>
+                <Label text="• Medicamentos calculados são exibidos automaticamente." styleClass="textoLabel"/>
+                <Label text="• clique duas vezes sobre uma terapêutica para edita-la." styleClass="textoLabel"/>
+            </VBox>
+        </TitledPane>
+
+        <Separator/>
+
+        <Label text="Backup e Recuperação" styleClass="textAjudar"/>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <children>
+                <Button text="📦 Criar Backup" onAction="#realizarBackup" styleClass="botao-salvar"/>
+                <Button text="📥 Restaurar Backup" onAction="#restaurarBackup" styleClass="botao-adicionar"/>
+                <Button text="📷 Restaurar Imagens dos Pets" onAction="#restaurarImagens" styleClass="botao-adicionar"/>
+            </children>
+        </HBox>
+
+        <Separator/>
+
+        <Label text="Versão 2.2.0" styleClass="textAjudar"/>
+
+        <Label text="Suporte:" styleClass="textAjudar"/>
+        <Label text="       Linkedln: https://www.linkedin.com/in/marcos-antonio-dev/" styleClass="textAjudar"/>
+        <Label text="       E-mail:   marcos.56.antonio.2045@gmail.com" styleClass="textAjudar"/>
+
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+
+<!-- ===== Layout principal da tela de Cadastro de Pet ===== -->
+<BorderPane fx:id="rootPane"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.CadastroPetController"
+            prefWidth="800" prefHeight="500">
+
+    <!-- ===== Centro: imagem do pet + formulário ===== -->
+    <center>
+        <HBox alignment="CENTER" spacing="40">
+
+            <!-- ===== Área da imagem do pet ===== -->
+            <VBox alignment="CENTER" spacing="10">
+
+                <!-- Margens internas da área da imagem -->
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="50"/>
+                </padding>
+
+                <!-- Título da seção da foto -->
+                <Label text="Foto do Pet:" styleClass="titulo"/>
+
+                <!-- Imagem do pet (exibida após seleção) -->
+                <ImageView fx:id="imgPet"
+                           fitWidth="180" fitHeight="180"
+                           preserveRatio="true"
+                           style="-fx-border-color: gray; -fx-border-radius: 4; -fx-background-color: #f8f8f8; -fx-border-width: 1;"/>
+
+                <!-- Botão para selecionar imagem -->
+                <Button text="Selecionar Imagem"
+                        styleClass="selecionar-imagem"
+                        onAction="#selecionarImagem"/>
+            </VBox>
+
+            <!-- ===== Área do formulário de dados ===== -->
+            <VBox alignment="CENTER_LEFT" spacing="12"
+                  HBox.hgrow="ALWAYS" maxWidth="Infinity">
+
+                <!-- Título principal -->
+                <HBox alignment="CENTER">
+                    <Label text="Cadastrar Pet" styleClass="titulo"/>
+                </HBox>
+
+                <!-- Margens internas da seção do formulário -->
+                <padding>
+                    <Insets top="10" right="50" bottom="10" left="10"/>
+                </padding>
+
+                <!-- Grade com campos (GridPane) -->
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <!-- Coluna de rótulos -->
+                        <ColumnConstraints minWidth="50" prefWidth="150"/>
+
+                        <!-- Coluna dos campos (expansível) -->
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- ===== Dados do Pet ===== -->
+                    <Label text="Nome:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNome"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"
+                               maxWidth="Infinity" GridPane.hgrow="ALWAYS"/>
+
+                    <Label text="Espécie:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtEspecie"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"
+                               maxWidth="Infinity" GridPane.hgrow="ALWAYS"/>
+
+                    <Label text="Raça:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRaca"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"
+                               maxWidth="Infinity" GridPane.hgrow="ALWAYS"/>
+
+                    <Label text="Peso:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPeso"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"
+                               maxWidth="Infinity" GridPane.hgrow="ALWAYS"/>
+
+                    <Label text="Data de Nascimento:"
+                           GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpDataNascimento"
+                                GridPane.rowIndex="4" GridPane.columnIndex="1"
+                                maxWidth="Infinity" GridPane.hgrow="ALWAYS"/>
+
+                    <!-- ===== Dados do Tutor ===== -->
+                    <Label text="Nome do Tutor:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTutor"
+                               GridPane.rowIndex="5" GridPane.columnIndex="1"
+                               maxWidth="Infinity" GridPane.hgrow="ALWAYS"/>
+
+                    <Label text="Telefone do Tutor:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTelefoneTutor"
+                               GridPane.rowIndex="6" GridPane.columnIndex="1"
+                               maxWidth="Infinity" GridPane.hgrow="ALWAYS"/>
+
+                    <Label text="Email do Tutor:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtEmailTutor"
+                               GridPane.rowIndex="7" GridPane.columnIndex="1"
+                               maxWidth="Infinity" GridPane.hgrow="ALWAYS"/>
+                </GridPane>
+            </VBox>
+
+        </HBox>
+    </center>
+
+    <!-- ===== Rodapé: botão de salvar + status ===== -->
+    <bottom>
+        <VBox alignment="CENTER" spacing="5">
+
+            <!-- Botão que salva o pet -->
+            <Button text="Salvar Pet"
+                    onAction="#salvarPet"
+                    styleClass="botao-salvar"
+                    prefWidth="200" prefHeight="35"/>
+
+            <!-- Mensagem de status (sucesso / erro) -->
+            <Label fx:id="lblStatus"
+                   text=""
+                   style="-fx-text-fill: gray;"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

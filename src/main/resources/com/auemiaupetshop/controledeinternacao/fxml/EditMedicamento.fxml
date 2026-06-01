@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- TELA DE EDIÇÃO DE MEDICAMENTO -->
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.auemiaupetshop.controledeinternacao.controllers.EditMedicamentoController"
+           prefWidth="800" prefHeight="500">
+
+    <!-- CONTAINER CENTRAL -->
+    <VBox spacing="20" alignment="TOP_CENTER" maxWidth="600">
+
+        <!-- ESPAÇAMENTO INTERNO DA TELA -->
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <!-- TÍTULO DA JANELA -->
+        <Label text="Editar Medicamento" styleClass="titulo"/>
+
+        <!-- FORMULÁRIO DE CAMPOS -->
+        <GridPane hgap="12" vgap="12" maxWidth="Infinity">
+
+            <!-- CONFIGURAÇÃO DAS COLUNAS -->
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- CAMPO NOME -->
+            <Label text="Nome:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNome" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <!-- CAMPO FREQUÊNCIA -->
+            <Label text="Frequência:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbFreq" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <!-- HORÁRIO DA PRIMEIRA DOSE -->
+            <Label text="Primeira dose (HH:mm):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtHorario" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <!-- MODO DE APLICAÇÃO -->
+            <Label text="Modo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbModo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <!-- DOSAGEM -->
+            <Label text="Dosagem (ml/kg):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtDosagem" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <!-- RODAPÉ DE AÇÕES -->
+        <HBox spacing="12" alignment="CENTER_RIGHT" maxWidth="600">
+
+            <!-- STATUS DE ERRO OU CONFIRMAÇÃO -->
+            <Label fx:id="lblStatus" textFill="red"/>
+
+            <!-- BOTÃO SALVAR -->
+            <Button fx:id="btnSalvar" text="Salvar"
+                    styleClass="botao-salvar"
+                    prefWidth="150"/>
+
+            <!-- BOTÃO CANCELAR -->
+            <Button fx:id="btnCancelar" text="Cancelar"
+                    styleClass="botao-excluir"
+                    prefWidth="150"/>
+        </HBox>
+
+    </VBox>
+
+</StackPane>

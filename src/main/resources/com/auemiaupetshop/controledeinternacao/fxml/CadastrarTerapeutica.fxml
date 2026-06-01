@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!-- ===== Tela de Cadastro de Terapêutica ===== -->
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.CadastrarTerapeuticaController"
+            prefWidth="800" prefHeight="600">
+
+    <!-- Estrutura principal do conteúdo -->
+    <VBox spacing="12"
+          AnchorPane.topAnchor="12" AnchorPane.leftAnchor="12"
+          AnchorPane.rightAnchor="12" AnchorPane.bottomAnchor="12">
+
+        <!-- Título da tela -->
+        <Label text="Cadastrar Terapêutica" styleClass="titulo"/>
+
+        <!-- ===== Campo: Identificação / Nome ===== -->
+        <HBox spacing="8">
+            <!-- Rótulo -->
+            <Label text="Identificação / Nome:" minWidth="150"/>
+
+            <!-- Campo para o nome da terapêutica -->
+            <TextField fx:id="txtIdentificacao"
+                       HBox.hgrow="ALWAYS"
+                       promptText="Ex: Terapia de Antibiótico"/>
+        </HBox>
+
+        <!-- ===== Área de Medicamentos Dinâmicos ===== -->
+        <VBox spacing="6">
+
+            <Label text="Medicações:"/>
+
+            <!-- Scroll com lista dinâmica de medicamentos -->
+            <ScrollPane fitToWidth="true" prefHeight="350" styleClass="meds-scroll">
+                <!-- Container onde os medicamentos serão adicionados via código -->
+                <VBox fx:id="medsContainer" spacing="8"/>
+            </ScrollPane>
+
+            <!-- Botão para adicionar novo medicamento -->
+            <Button fx:id="btnAddMed"
+                    text="+ Adicionar Medicação"
+                    onAction="#onAddMed"
+                    maxWidth="200"
+                    styleClass="botao-adicionar"/>
+        </VBox>
+
+        <!-- ===== Observações ===== -->
+        <Label text="Observação:"/>
+
+        <!-- Texto livre sobre a terapêutica -->
+        <TextArea fx:id="txtObservacao" prefRowCount="4" prefHeight="150"/>
+
+        <!-- ===== Rodapé: Status + Botão de salvar ===== -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+
+            <!-- Mensagem de sucesso/erro -->
+            <Label fx:id="lblStatus" textFill="green"/>
+
+            <!-- Salvar dados -->
+            <Button fx:id="btnSalvar"
+                    text="💾 Salvar Terapêutica"
+                    onAction="#onSalvar"
+                    styleClass="botao-salvar"/>
+        </HBox>
+    </VBox>
+</AnchorPane>

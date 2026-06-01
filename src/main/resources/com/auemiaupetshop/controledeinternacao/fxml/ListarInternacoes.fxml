@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+
+<!-- Tela de listagem das internações -->
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.ListarInternacoesController"
+            prefWidth="850" prefHeight="500">
+
+    <!-- Painel exibido quando não há internações -->
+    <VBox fx:id="painelSemInternacoes"
+          alignment="CENTER" spacing="10"
+          AnchorPane.topAnchor="10"
+          AnchorPane.bottomAnchor="10"
+          AnchorPane.leftAnchor="10"
+          AnchorPane.rightAnchor="10">
+
+        <ImageView fx:id="logoImagem" fitWidth="180" fitHeight="180" preserveRatio="true"/>
+        <Label text="Nenhuma internação encontrada."
+               style="-fx-font-size: 16px; -fx-text-fill: gray;"/>
+    </VBox>
+
+    <!-- Painel principal quando existem internações -->
+    <VBox fx:id="painelInternacoes" spacing="10" alignment="TOP_CENTER" visible="false"
+          AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+
+        <!-- Campo de filtro por status -->
+        <HBox spacing="10" alignment="CENTER">
+            <Label text="Filtrar por status:"/>
+            <ComboBox fx:id="comboFiltro" prefWidth="150"/>
+        </HBox>
+
+        <!-- Campo de pesquisa (mostrado apenas após filtro) -->
+        <HBox fx:id="boxPesquisa" spacing="10" alignment="CENTER" visible="false" managed="false">
+            <Label text="Pesquisar:"/>
+            <TextField fx:id="txtPesquisa"
+                       promptText="Buscar por nome do pet, tutor ou status..."
+                       prefWidth="300"/>
+        </HBox>
+
+        <!-- Tabela com registros -->
+        <TableView fx:id="tabelaInternacoes" styleClass="tabela" prefHeight="400" VBox.vgrow="ALWAYS">
+            <columns>
+
+                <!-- Colunas da tabela -->
+                <TableColumn text="Pet" fx:id="colPet" prefWidth="180"/>
+                <TableColumn text="Tutor" fx:id="colTutor" prefWidth="180"/>
+                <TableColumn text="Entrada" fx:id="colEntrada" prefWidth="100"/>
+                <TableColumn text="Saída" fx:id="colSaida" prefWidth="100"/>
+                <TableColumn text="Status" fx:id="colStatus" minWidth="60" maxWidth="60"/>
+                <TableColumn text="Motivo" fx:id="colMotivo" prefWidth="120"/>
+                <TableColumn text="Terapêutica" fx:id="colTerapeutica" prefWidth="120"/>
+                <TableColumn text="Ações" fx:id="colAcoes" minWidth="85" maxWidth="85"/>
+
+            </columns>
+        </TableView>
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,854 @@
+/*
+    ----------------------- GERAL -----------------------
+*/
+/* Fonte principal e fundo geral */
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-background-color: /*#f9f9f9*/ #F0CDD2;
+}
+
+/*-------------------------- Menu superior (Menu bar) --------------------------*/
+/* Barra superior */
+.menu-bar {
+    -fx-background-color: /*#0078D7*/ #008000;
+    -fx-text-fill: white;
+    -fx-padding: 3;
+}
+
+/* Texto dos menus */
+.menu-bar .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Cor dos subitens do menu */
+.context-menu .menu-item .label,
+.menu-popup .menu-item .label {
+    -fx-text-fill: /*#007bff*/ #008000;
+    -fx-font-size: 13px;
+}
+
+/* Fundo do popup do menu */
+.context-menu,
+.menu-popup {
+    -fx-background-color: /*#ffffff*/ #CFFFB0;
+    -fx-border-color: /*#e0e0e0*/ #E0B0FF;
+    -fx-border-width: 1;
+    -fx-padding: -1;
+}
+
+/* Hover do item principal do menu */
+.menu-bar .menu:hover,
+.menu-bar .menu:showing {
+    -fx-background-color: #CFFFB0;
+}
+
+/* Cor do texto ao passar o mouse */
+.menu-bar .menu:hover .label,
+.menu-bar .menu:showing .label {
+    -fx-text-fill: #E0B0FF;
+}
+
+/* Estado normal dos itens */
+.menu-item {
+    -fx-background-color: transparent;
+}
+
+/* Hover dos itens */
+.menu-item:hover {
+    -fx-background-color: #008000;
+    -fx-border-color: /*#e0e0e0*/ #E0B0FF;
+    -fx-border-width: 1;
+}
+
+/* ----------------------------------------------------------------- */
+
+/*-------------------------- ComboBox --------------------------*/
+/* Estilo geral do combo */
+.combo-box {
+    -fx-background-radius: 8;
+    -fx-border-radius: 6;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-background-color: #FFB0E0;
+    -fx-font-weight: bold;
+}
+
+/* Remove efeito azul padrão */
+.combo-box:focused,
+.combo-box-base:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Remove linha azul */
+.combo-box:focused {
+    -fx-background-insets: 0;
+}
+
+/* Remove foco interno */
+.combo-box .list-cell:focused,
+.combo-box .text-field:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-background-insets: 0;
+}
+
+/* Borda no foco */
+.combo-box:focused {
+    -fx-border-color: #E0B0FF;
+    -fx-border-width: 2;
+    -fx-background-insets: 0;
+}
+
+/* Botão da seta */
+.combo-box .arrow-button {
+    -fx-background-color: #FFB0E0;
+    -fx-background-radius: 0 8 8 0;
+    -fx-cursor: hand;
+    -fx-padding: 0 10;
+}
+
+/* Cor da seta */
+.combo-box .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+/* Hover da seta */
+.combo-box .arrow-button:hover {
+    -fx-background-color: #D69BFF;
+}
+
+/* Lista do popup */
+.combo-box-popup .list-view {
+    -fx-background-color: #FFE6F0;
+    -fx-border-color: #E0B0FF;
+    -fx-border-width: 2;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Itens da lista */
+.combo-box-popup .list-cell {
+    -fx-background-color: #FFE6F0;
+    -fx-text-fill: #4A235A;
+    -fx-padding: 6 10;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Hover nos itens */
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #F7CAC9;
+}
+
+/* Item selecionado */
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #E0B0FF;
+    -fx-text-fill: white;
+}
+
+/* Remove highlight de foco */
+.combo-box-popup .list-cell:focused {
+    -fx-background-color: #E0B0FF;
+}
+
+/* Sombra do popup */
+.combo-box-popup {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 10, 0, 0, 3);
+}
+
+/* ----------------------------------------------------------------- */
+
+/*-------------------------- TextField --------------------------*/
+/* TextField padrão */
+.text-field {
+    -fx-background-radius: 8;
+    -fx-border-radius: 6;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-background-color: #FFF5F8;
+    -fx-font-weight: bold;
+}
+
+/* Hover */
+.text-field:hover {
+    -fx-border-color: #E0B0FF;
+}
+
+/* Foco */
+.text-field:focused {
+    -fx-border-color: #E0B0FF;
+    -fx-border-width: 2;
+}
+
+/* ----------------------------------------------------------------- */
+
+/*-------------------------- TextArea --------------------------*/
+/* TextArea padrão */
+.text-area {
+    -fx-background-color: #FFF5F8;
+    -fx-text-fill: #4A4A4A;
+    -fx-font-weight: bold;
+    -fx-padding: 3;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+}
+
+/* Hover */
+.text-area:hover {
+    -fx-border-color: #E0B0FF;
+}
+
+/* Remove fundo interno */
+.text-area .content {
+    -fx-background-color: #FFF5F8;
+    -fx-background-radius: 6;
+}
+
+/* Foco */
+.text-area:focused {
+    -fx-border-color: #E0B0FF;
+    -fx-background-color: #FFF0F6;
+    -fx-faint-focus-color: transparent;
+    -fx-focus-color: transparent;
+}
+
+/* Scroll vertical */
+.text-area .scroll-bar:vertical {
+    -fx-pref-width: 15;
+}
+
+/* Trilho */
+.text-area .scroll-bar:vertical .track {
+    -fx-background-color: #F7D7E5;
+}
+
+/* Barra que desliza */
+.text-area .scroll-bar:vertical .thumb {
+    -fx-background-color: #E0B0FF;
+    -fx-background-radius: 6;
+}
+
+/* Hover da barra */
+.text-area .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #D18BFF;
+}
+
+/* Botões ▲ ▼ */
+.text-area .scroll-bar .increment-button,
+.text-area .scroll-bar .decrement-button {
+    -fx-background-color: #E0B0FF;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+}
+
+/* Hover dos botões */
+.text-area .scroll-bar .increment-button:hover,
+.text-area .scroll-bar .decrement-button:hover {
+    -fx-background-color: #D18BFF;
+}
+
+/* Cor da seta */
+.text-area .scroll-bar .increment-button .increment-arrow,
+.text-area .scroll-bar .decrement-button .decrement-arrow {
+    -fx-background-color: #FFE0FB;
+}
+
+/* Hover da seta */
+.text-area .scroll-bar .increment-button:hover .increment-arrow,
+.text-area .scroll-bar .decrement-button:hover .decrement-arrow {
+    -fx-background-color: #E0B0FF;
+}
+
+/* ----------------------------------------------------------------- */
+
+/*-------------------------- DatePicker --------------------------*/
+/* Campo principal */
+.date-picker {
+    -fx-background-color: #FFF5F8;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+}
+
+/* Botão calendário */
+.date-picker .arrow-button {
+    -fx-background-color: #E0B0FF;
+    -fx-background-radius: 8;
+    -fx-padding: 0 10;
+    -fx-cursor: hand;
+}
+
+/* Hover botão calendário */
+.date-picker .arrow-button:hover {
+    -fx-background-color: #D18BFF;
+}
+
+/* Seta do botão */
+.date-picker .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+/* Cabeçalho dos dias da semana */
+.date-picker-popup > * .day-name-cell {
+    -fx-background-color: #FFE3EC;
+    -fx-text-fill: #6A2672;
+    -fx-font-weight: bold;
+}
+
+/* Dias */
+.date-picker-popup > * .day-cell {
+    -fx-background-color: #FFF9FC;
+    -fx-text-fill: #4A3A4F;
+}
+
+/* Hover no dia */
+.date-picker-popup > * .day-cell:hover {
+    -fx-background-color: #F7C4D6;
+}
+
+/* Dia selecionado */
+.date-picker-popup > * .selected {
+    -fx-background-color: #FFC0CB !important;
+    -fx-text-fill: #6A2672 !important;
+}
+
+/* Dia atual */
+.date-picker-popup > * .today {
+    -fx-background-color: #FFD6E5;
+    -fx-text-fill: #6A2672;
+    -fx-font-weight: bold;
+    -fx-border-color: #E0B0FF;
+    -fx-border-width: 1;
+}
+
+/* ----------------------------------------------------------------- */
+
+/*-------------------------- Botões --------------------------*/
+/* Botão salvar */
+.botao-salvar {
+    -fx-background-color: #28a745;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.botao-salvar:hover {
+    -fx-background-color: #008000;
+}
+
+/* Botão finalizar */
+.botao-finalizar {
+    -fx-background-color: #28a745;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.botao-finalizar:hover {
+    -fx-background-color: #008000;
+}
+
+/* Botão excluir */
+.botao-excluir {
+    -fx-background-color: #dc3545;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.botao-excluir:hover {
+    -fx-background-color: #c82333;
+}
+
+/* Botão imagem */
+.selecionar-imagem {
+    -fx-background-color: #E0B0FF;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.selecionar-imagem:hover {
+    -fx-background-color: #F2ACB9;
+}
+
+/* Botão adicionar */
+.botao-adicionar {
+    -fx-background-color: #E0B0FF;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.botao-adicionar:hover {
+    -fx-background-color: #F2ACB9;
+}
+
+/* ----------------------------------------------------------------- */
+
+/*-------------------------- Tabelas --------------------------*/
+/* Estilo geral */
+.table-view {
+    -fx-background-color: #FFC5D3;
+    -fx-border-color: #F2ACB9;
+    -fx-border-width: 2;
+    -fx-padding: 0;
+    -fx-font-weight: bold;
+    -fx-table-cell-border-color: #F2ACB9;
+}
+
+/* Cabeçalho */
+.table-view .column-header {
+    -fx-background-color: linear-gradient(to bottom, #D69BFF, #E0B0FF);
+    -fx-border-color: transparent #F2ACB9 #F2ACB9 transparent;
+    -fx-border-width: 0 1 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header:hover {
+    -fx-background-color: #F0CDD2;
+}
+
+/* Linhas */
+.table-row-cell {
+    -fx-background-color: #FFF5F8;
+    -fx-border-color: transparent transparent #F2ACB9 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Linhas alternadas */
+.table-row-cell:odd {
+    -fx-background-color: #FFE3EC;
+}
+
+/* Hover da linha */
+.table-row-cell:hover {
+    -fx-background-color: #F7CAC9;
+}
+
+/* Células */
+.table-view .table-cell {
+    -fx-padding: 6 10;
+    -fx-font-size: 12px;
+    -fx-text-fill: #444;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-color: transparent #F2ACB9 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+/* Última coluna */
+.table-view .column:last-visible .table-cell {
+    -fx-border-width: 0;
+}
+
+/* Seleção */
+.table-row-cell:selected .table-cell {
+    -fx-background-color: #FFC0CB !important;
+    -fx-text-fill: #6B006B;
+}
+
+/* Scroll */
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #E0B0FF;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .track,
+.scroll-bar:horizontal .track {
+    -fx-background-color: #F7DFFF;
+}
+
+/* Arrows */
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+}
+
+/* Foco */
+.table-view:focused .table-row-cell:focused {
+    -fx-background-color: #FFD4E1;
+}
+
+/* Placeholder */
+.table-view .placeholder .label {
+    -fx-text-fill: #B46BAE;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+}
+
+/* ----------------------------------------------------------------- */
+
+/* Título */
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #008000;
+}
+
+/* Labels gerais */
+.label {
+    -fx-font-weight: bold;
+}
+
+.textAjudar {
+    -fx-font-weight: bold;
+    -fx-text-fill: black;
+}
+
+.textoLabel {
+    -fx-font-weight: 100;
+    -fx-text-fill: black;
+}
+
+/*
+    -----------------------------------------------------
+*/
+
+/* =====================================================
+   Scroll das medicações — segue estilo do TextArea
+   ===================================================== */
+
+/* Corpo do scroll */
+.meds-scroll {
+    -fx-background-color: #FFF0F5; /* lilás suave */
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-font-weight: bold;
+}
+
+/* A área interna do scroll */
+.meds-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Trilho do scroll */
+.meds-scroll .scroll-bar:vertical .track {
+    -fx-background-color: #F7D7E5;
+}
+
+/* Barra que desliza */
+.meds-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #E0B0FF;
+    -fx-background-radius: 6;
+}
+
+.meds-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #D18BFF;
+}
+
+/* Botões ▲ ▼ */
+.meds-scroll .scroll-bar .increment-button,
+.meds-scroll .scroll-bar .decrement-button {
+    -fx-background-color: #E0B0FF;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Seta ▲ ▼ */
+.meds-scroll .scroll-bar .increment-arrow,
+.meds-scroll .scroll-bar .decrement-arrow {
+    -fx-background-color: white;
+}
+
+
+.bloco-terapeutica {
+    -fx-background-color: #FFE3EC;
+    -fx-background-radius: 6;
+    -fx-border-color: #F2ACB9;
+    -fx-border-radius: 6;
+}
+
+.bloco-terapeutica:hover {
+    -fx-background-color: #F7CAC9;
+}
+
+/* Scroll Bar */
+.bloco-terapeutica .scroll-bar:vertical {
+    -fx-pref-width: 15;
+}
+
+/* trilho */
+.bloco-terapeutica .scroll-bar:vertical .track {
+    -fx-background-color: #F7D7E5;     /* rosa bem clarinho */
+}
+
+/* "thumb" (barra que se move) */
+.bloco-terapeutica .scroll-bar:vertical .thumb {
+    -fx-background-color: #E0B0FF;     /* roxo malva */
+    -fx-background-radius: 6;
+}
+
+.bloco-terapeutica .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #D18BFF;     /* roxo mais forte */
+}
+
+/* BOTÕES (▲ ▼) SEM BORDA */
+/* Remove fundo cinza do botão */
+.bloco-terapeutica .scroll-bar .increment-button,
+.bloco-terapeutica .scroll-bar .decrement-button {
+    -fx-background-color: #E0B0FF;   /* cor do botão */
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+}
+
+/* Fundo quando o mouse está em cima */
+.bloco-terapeutica .scroll-bar .increment-button:hover,
+.bloco-terapeutica .scroll-bar .decrement-button:hover {
+    -fx-background-color: #D18BFF;
+}
+
+/* Cor da seta */
+.bloco-terapeutica .scroll-bar .increment-button .increment-arrow,
+.bloco-terapeutica .scroll-bar .decrement-button .decrement-arrow {
+    -fx-background-color: #FFE0FB;      /* COR DA SETA */
+}
+
+/* seta no hover */
+.bloco-terapeutica .scroll-bar .increment-button:hover .increment-arrow,
+.bloco-terapeutica .scroll-bar .decrement-button:hover .decrement-arrow {
+    -fx-background-color: #E0B0FF;     /* cor da seta no hover */
+}
+
+/* ============================================================
+   LISTVIEW — LISTA DE MEDICAMENTOS (rosa/lilás)
+   ============================================================ */
+
+.listaMedicamentos {
+    -fx-background-color: #FFC5D3; /* rosa pastel */
+    -fx-border-color: #F2ACB9;
+    -fx-border-width: 2;
+    -fx-padding: 0;
+    -fx-font-weight: bold;
+}
+
+.listaMedicamentos .list-cell {
+    -fx-background-color: #FFF5F8; /* quase branco rosado */
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 12px;
+    -fx-text-fill: #444;
+
+    -fx-border-color: transparent transparent #F2ACB9 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Ímpares */
+.listaMedicamentos .list-cell:odd {
+    -fx-background-color: #FFE3EC; /* rosa clarinho */
+}
+
+/* Hover */
+.listaMedicamentos .list-cell:hover {
+    -fx-background-color: #F7CAC9; /* rosa quartzo */
+}
+
+/* Selecionado */
+.listaMedicamentos .list-cell:selected {
+    -fx-background-color: #FFC0CB !important;
+    -fx-text-fill: #6B006B !important;
+    -fx-font-weight: bold;
+}
+
+/* Remover foco azul padrão */
+.listaMedicamentos:focused .list-cell:focused {
+    -fx-background-color: #FFD4E1;
+}
+
+/* Placeholder */
+.listaMedicamentos .placeholder .label {
+    -fx-text-fill: #B46BAE;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+.listaMedicamentos .scroll-bar:vertical .thumb,
+.listaMedicamentos .scroll-bar:horizontal .thumb {
+    -fx-background-color: #E0B0FF;
+    -fx-background-radius: 5;
+}
+
+.listaMedicamentos .scroll-bar:vertical .track,
+.listaMedicamentos .scroll-bar:horizontal .track {
+    -fx-background-color: #F7DFFF;
+}
+
+.listaMedicamentos .scroll-bar .increment-arrow,
+.listaMedicamentos .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+}
+
+
+
+/* O container geral */
+.titled-pane {
+    -fx-text-fill: black; /* Cor do texto do título */
+    -fx-font-size: 15;
+}
+
+/* A barra do cabeçalho (Onde você quer o Rosa Mais Escuro) */
+.titled-pane .title {
+    -fx-background-color: #FFB0E0;
+}
+
+/* O fundo do conteúdo quando expandido (Rosa Bem Claro) */
+.titled-pane .content {
+    -fx-background-color: #FFE3EC;
+    -fx-border-color: #FFB0E0;
+}
+
+/* (Opcional) Cor da seta */
+.titled-pane .title .arrow-button .arrow {
+    -fx-background-color: D18BFF;
+}
+
+
+
+
+
+.dialog-pane {
+    -fx-background-color: #FFF0F8;       /* Lilás claro */
+    -fx-border-color: #b08cd8;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: transparent;
+}
+
+.dialog-pane .label {
+    -fx-font-size: 14;
+    -fx-text-fill: #4b3c63;  /* Roxo mais escuro */
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-color: #b08cd8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: #9168c0;
+}
+
+.dialog-pane .button-bar .button:pressed {
+    -fx-background-color: #7a55ac;
+}
+
+
+.notification-bar .pane {
+    -fx-background-color: #b08cd8;   /* Roxo da sua paleta */
+    /*-fx-background-radius: 12;*/
+    -fx-padding: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 3);
+}
+
+.notification-bar .pane .title {
+    -fx-font-size: 15;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.notification-bar .pane .label {
+    -fx-font-size: 13;
+    -fx-text-fill: white;
+}
+
+/* ====================== */
+/* ALERTA PADRÃO DO SISTEMA */
+/* ====================== */
+
+.alert-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #7A49FF;
+    -fx-border-width: 2;
+    -fx-background-radius: 12;
+}
+
+/* Fundo geral da caixa de diálogo */
+.dialog-pane {
+    -fx-background-color: #FFE3EC; /* Rosa bem claro */
+    -fx-border-color: #FFB0E0;     /* Rosa médio */
+    -fx-border-width: 2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 6;
+}
+
+/* Título do alerta */
+.dialog-pane .header-panel .label {
+    -fx-text-fill: black;
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+}
+
+/* Texto da mensagem */
+.dialog-pane .content.label {
+    -fx-text-fill: black;
+    -fx-font-size: 14px;
+}
+
+/* Botões OK e CANCEL */
+.dialog-pane .button-bar .button {
+    -fx-background-color: #FFB0E0;
+    -fx-text-fill: black;
+    -fx-font-size: 14;
+    -fx-padding: 6 16;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #D18BFF; /* Sutil roxo da seta */
+}
+
+/* Hover dos botões */
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: #FFC4EA;
+}
+
+/* Quando pressionado */
+.dialog-pane .button-bar .button:pressed {
+    -fx-background-color: #F3A5D6;
+}
+
+/* Ícone do alerta (CONFIRMATION icon) */
+.dialog-pane .graphic-container {
+    -fx-padding: 10;
+}
+
+/* ====================== */
+/* NOTIFICAÇÕES CONTROLSFX */
+/* ====================== */
+
+.notification-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #7A49FF;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.notifications .title {
+    -fx-font-size: 15;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5324d8;
+}

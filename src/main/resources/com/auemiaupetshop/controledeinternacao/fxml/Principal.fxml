@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Tela principal com menu superior e área central dinâmica -->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.PrincipalController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- Barra de menus do sistema -->
+    <top>
+        <MenuBar fx:id="menuBar" styleClass="menu-bar">
+
+            <!-- Menu de Pets -->
+            <Menu text="🐾 Pets">
+                <MenuItem text="Cadastrar Pet" onAction="#abrirCadastroPet"/>
+                <MenuItem text="Listar Pets" onAction="#abrirListarPets"/>
+            </Menu>
+
+            <!-- Menu de Tutores -->
+            <Menu text="👤 Tutores">
+                <MenuItem text="Listar Tutores" onAction="#abrirListarTutores"/>
+                <MenuItem text="Pets por Tutor" onAction="#abrirPetsPorTutor"/>
+            </Menu>
+
+            <!-- Menu de Internações -->
+            <Menu text="🏥 Internações">
+                <MenuItem text="Cadastrar Internação" onAction="#abrirCadastrarInternacao"/>
+                <MenuItem text="Listar Internação" onAction="#abrirListarInternacoes"/>
+            </Menu>
+
+            <!-- Menu de Terapêuticas -->
+            <Menu text="💊 Terapêuticas">
+                <MenuItem text="Cadastrar Terapêutica" onAction="#abrirCadastrarTerapeutica"/>
+                <MenuItem text="Listar Terapêuticas" onAction="#abrirListarTerapeuticas"/>
+            </Menu>
+
+            <!-- Menu de ajuda -->
+            <Menu text="❓ Ajuda">
+                <MenuItem text="Sobre o Sistema" onAction="#abrirAjuda"/>
+            </Menu>
+
+        </MenuBar>
+    </top>
+
+    <!-- Área central com troca de telas -->
+    <center>
+        <StackPane fx:id="conteudoPrincipal" prefWidth="900" prefHeight="600">
+
+            <!-- Painel exibido quando não há internações -->
+            <VBox fx:id="painelSemInternacoes" alignment="CENTER" spacing="10">
+                <!-- Logo central -->
+                <ImageView fx:id="logoImagem" fitWidth="200" fitHeight="200" preserveRatio="true"/>
+                <Label text="Nenhuma internação encontrada."
+                       style="-fx-font-size: 16px; -fx-text-fill: gray;"/>
+            </VBox>
+
+            <!-- Painel com lista de internações -->
+            <VBox fx:id="painelInternacoes" spacing="10" alignment="TOP_CENTER" visible="false">
+
+                <!-- Margens internas -->
+                <padding>
+                    <Insets top="10" right="30" bottom="10" left="30"/>
+                </padding>
+
+                <!-- Filtros e barra de pesquisa -->
+                <VBox spacing="8" alignment="CENTER">
+                    <!-- Filtro por status -->
+                    <HBox spacing="10" alignment="CENTER">
+                        <Label text="Filtrar por status:"/>
+                        <ComboBox fx:id="comboFiltro" prefWidth="200"/>
+                    </HBox>
+
+                    <!-- Campo de busca -->
+                    <HBox fx:id="boxPesquisa" spacing="10" alignment="CENTER">
+                        <Label text="Pesquisar:"/>
+                        <TextField fx:id="txtPesquisa"
+                                   prefWidth="300"
+                                   promptText="Buscar por nome do pet, tutor, motivo ou status..."/>
+                    </HBox>
+                </VBox>
+
+                <!-- Tabela com registros de internações -->
+                <TableView fx:id="tabelaInternacoes" styleClass="tabela" prefHeight="400" VBox.vgrow="ALWAYS">
+
+                    <columns>
+                        <!-- Colunas da tabela -->
+                        <TableColumn text="Pet" fx:id="colPet" prefWidth="180"/>
+                        <TableColumn text="Tutor" fx:id="colTutor" prefWidth="180"/>
+                        <TableColumn text="Entrada" fx:id="colEntrada" prefWidth="100"/>
+                        <TableColumn text="Saída" fx:id="colSaida" prefWidth="100"/>
+                        <TableColumn text="Status" fx:id="colStatus" minWidth="60" maxWidth="60"/>
+                        <TableColumn text="Motivo" fx:id="colMotivo" prefWidth="120"/>
+                        <TableColumn text="Terapêutica" fx:id="colTerapeutica" prefWidth="120"/>
+                        <TableColumn text="Ações" fx:id="colAcoes" minWidth="85" maxWidth="85"/>
+                    </columns>
+
+                </TableView>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

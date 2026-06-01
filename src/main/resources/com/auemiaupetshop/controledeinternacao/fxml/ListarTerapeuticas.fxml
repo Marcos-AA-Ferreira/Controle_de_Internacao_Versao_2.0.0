@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importações usadas no FXML -->
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Tela de listagem das terapêuticas -->
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.ListarTerapeuticasController"
+            prefWidth="800" prefHeight="500">
+
+    <!-- Layout vertical principal -->
+    <VBox spacing="10" alignment="CENTER"
+          AnchorPane.topAnchor="10"
+          AnchorPane.leftAnchor="10"
+          AnchorPane.rightAnchor="10"
+          AnchorPane.bottomAnchor="10">
+
+        <!-- Título da tela -->
+        <Label text="Listagem de Terapêuticas" styleClass="titulo"/>
+
+        <!-- Espaçamento interno -->
+        <padding>
+            <Insets top="10" right="30" bottom="10" left="30"/>
+        </padding>
+
+        <!-- Tabela das terapêuticas -->
+        <TableView fx:id="tabelaTerap" styleClass="tabela" prefHeight="450" VBox.vgrow="ALWAYS">
+            <columns>
+
+                <!-- Colunas da tabela -->
+                <TableColumn text="Identificação" fx:id="colDesc" prefWidth="200"/>
+                <TableColumn text="Qtd. Medicações" fx:id="colQtdMed" prefWidth="120"/>
+                <TableColumn text="Resumo das Medicações" fx:id="colResumo" prefWidth="400"/>
+                <TableColumn text="Observações" fx:id="colObs" prefWidth="200"/>
+                <TableColumn fx:id="colAcoes" minWidth="50" maxWidth="50"/>
+
+            </columns>
+        </TableView>
+
+    </VBox>
+</AnchorPane>

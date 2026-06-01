@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- TELA DE EDIÇÃO DE INTERNAÇÃO -->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auemiaupetshop.controledeinternacao.controllers.EditarInternacaoController"
+            prefWidth="800" prefHeight="500">
+
+    <!-- ÁREA CENTRAL -->
+    <center>
+        <VBox spacing="12">
+
+            <!-- PADDING INTERNO DA TELA -->
+            <padding>
+                <Insets top="18" right="18" bottom="18" left="18"/>
+            </padding>
+
+            <!-- TÍTULO -->
+            <Label text="Editar Internação" styleClass="titulo"/>
+
+            <!-- FORMULÁRIO PRINCIPAL -->
+            <GridPane hgap="10" vgap="10">
+
+                <!-- PADDING DO FORMULÁRIO -->
+                <padding>
+                    <Insets top="6" right="6" bottom="6" left="6"/>
+                </padding>
+
+                <!-- CONFIGURAÇÃO DAS COLUNAS -->
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <!-- CAMPO PET -->
+                <Label text="Pet:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="comboPet" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                          editable="false" style="-fx-opacity: 0.8;"/>
+
+                <!-- CAMPO TERAPÊUTICA -->
+                <Label text="Terapêutica:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="comboTerapeutica" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <!-- CAMPO BAIA -->
+                <Label text="Baia (nº):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtBaia" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <!-- CAMPO PESO -->
+                <Label text="Peso (kg):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPeso" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <!-- CAMPO MOTIVO -->
+                <Label text="Motivo:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMotivo" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <!-- CAMPO DATA DE ENTRADA -->
+                <Label text="Data de Entrada:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dataEntrada" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <!-- CAMPO OBSERVAÇÃO -->
+                <Label text="Observação:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextArea fx:id="txtObservacao" GridPane.rowIndex="6" GridPane.columnIndex="1"
+                          prefRowCount="4"/>
+            </GridPane>
+
+            <!-- TÍTULO LISTA DE MEDICAÇÕES -->
+            <Label text="Medicações" styleClass="titulo"/>
+
+            <!-- ÁREA PARA EXIBIR MEDICAÇÕES -->
+            <VBox fx:id="medsDisplay" spacing="6" styleClass="text-area"/>
+        </VBox>
+    </center>
+
+    <!-- RODAPÉ -->
+    <bottom>
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+
+            <!-- PADDING DO RODAPÉ -->
+            <padding>
+                <Insets top="10" right="18" bottom="10" left="18"/>
+            </padding>
+
+            <!-- STATUS DA OPERAÇÃO -->
+            <Label fx:id="lblStatus" textFill="gray"/>
+
+            <!-- BOTÕES -->
+            <Button fx:id="btnExcluir" text="Excluir" styleClass="botao-excluir"/>
+            <Button fx:id="btnCancelar" text="Cancelar" styleClass="botao-excluir"/>
+            <Button fx:id="btnSalvar" text="Salvar" styleClass="botao-salvar"/>
+        </HBox>
+    </bottom>
+</BorderPane>
